@@ -42,7 +42,9 @@ const GET_POSTS = graphql(`
 `);
 
 export const useGetPosts = () => {
-  const { data: queryData, loading, error } = useQuery(GET_POSTS);
+  const { data: queryData, loading, error } = useQuery(GET_POSTS, {
+    errorPolicy: "all",
+  });
 
   const posts: Post[] | null = queryData?.getGlobalFeed
     ? queryData.getGlobalFeed.map((item) => ({
