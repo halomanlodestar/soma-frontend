@@ -12,6 +12,7 @@ const GET_SOMA_BY_SLUG = graphql(`
         slug
         description
         memberCount
+        membershipMode
         weeklyVisitorCount
         coverUrl
       }
@@ -33,6 +34,7 @@ export const useGetSomaBySlug = (slug: string) => {
     slug: item.slug,
     description: item.description || "",
     memberCount: item.memberCount,
+    membershipMode: item.membershipMode,
     weeklyVisitorCount: item.weeklyVisitorCount,
     coverUrl: item.coverUrl || undefined,
   } : null;

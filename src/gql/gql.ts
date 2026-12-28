@@ -42,8 +42,10 @@ type Documents = {
     "\n  mutation UpsertVote($data: CreateVoteDto!) {\n    upsertVote(data: $data)\n  }\n": typeof types.UpsertVoteDocument,
     "\n  mutation RemoveVote($data: DeleteVoteDto!) {\n    removeVote(data: $data)\n  }\n": typeof types.RemoveVoteDocument,
     "\n  mutation CreateSoma($data: CreateSomaDto!) {\n    createSoma(data: $data) {\n      __typename\n      ... on Soma {\n        id\n        slug\n        name\n      }\n      ... on InvalidInputError {\n        message\n      }\n    }\n  }\n": typeof types.CreateSomaDocument,
-    "\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n": typeof types.GetSomaBySlugDocument,
+    "\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        membershipMode\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n": typeof types.GetSomaBySlugDocument,
     "\n  query GetAllSomas {\n    getAllSomas {\n      id\n      name\n      slug\n      description\n      memberCount\n      weeklyVisitorCount\n      coverUrl\n    }\n  }\n": typeof types.GetAllSomasDocument,
+    "\n  query MySomaMembership($somaId: String!) {\n    mySomaMembership(somaId: $somaId) {\n      id\n      status\n    }\n  }\n": typeof types.MySomaMembershipDocument,
+    "\n  mutation JoinSoma($somaId: String!) {\n    joinSoma(somaId: $somaId) {\n      id\n      status\n    }\n  }\n": typeof types.JoinSomaDocument,
     "\n  query MyAccountSessions {\n    mySessions {\n      id\n      clientType\n      deviceName\n      userAgent\n      createdAt\n      lastUsedAt\n      expiresAt\n    }\n  }\n": typeof types.MyAccountSessionsDocument,
     "\n  mutation RevokeAccountSession($sessionId: String!) {\n    revokeSession(sessionId: $sessionId)\n  }\n": typeof types.RevokeAccountSessionDocument,
     "\n  mutation RevokeAllAccountSessions {\n    revokeAllSessions\n  }\n": typeof types.RevokeAllAccountSessionsDocument,
@@ -85,8 +87,10 @@ const documents: Documents = {
     "\n  mutation UpsertVote($data: CreateVoteDto!) {\n    upsertVote(data: $data)\n  }\n": types.UpsertVoteDocument,
     "\n  mutation RemoveVote($data: DeleteVoteDto!) {\n    removeVote(data: $data)\n  }\n": types.RemoveVoteDocument,
     "\n  mutation CreateSoma($data: CreateSomaDto!) {\n    createSoma(data: $data) {\n      __typename\n      ... on Soma {\n        id\n        slug\n        name\n      }\n      ... on InvalidInputError {\n        message\n      }\n    }\n  }\n": types.CreateSomaDocument,
-    "\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n": types.GetSomaBySlugDocument,
+    "\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        membershipMode\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n": types.GetSomaBySlugDocument,
     "\n  query GetAllSomas {\n    getAllSomas {\n      id\n      name\n      slug\n      description\n      memberCount\n      weeklyVisitorCount\n      coverUrl\n    }\n  }\n": types.GetAllSomasDocument,
+    "\n  query MySomaMembership($somaId: String!) {\n    mySomaMembership(somaId: $somaId) {\n      id\n      status\n    }\n  }\n": types.MySomaMembershipDocument,
+    "\n  mutation JoinSoma($somaId: String!) {\n    joinSoma(somaId: $somaId) {\n      id\n      status\n    }\n  }\n": types.JoinSomaDocument,
     "\n  query MyAccountSessions {\n    mySessions {\n      id\n      clientType\n      deviceName\n      userAgent\n      createdAt\n      lastUsedAt\n      expiresAt\n    }\n  }\n": types.MyAccountSessionsDocument,
     "\n  mutation RevokeAccountSession($sessionId: String!) {\n    revokeSession(sessionId: $sessionId)\n  }\n": types.RevokeAccountSessionDocument,
     "\n  mutation RevokeAllAccountSessions {\n    revokeAllSessions\n  }\n": types.RevokeAllAccountSessionsDocument,
@@ -229,11 +233,19 @@ export function graphql(source: "\n  mutation CreateSoma($data: CreateSomaDto!) 
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n"): (typeof documents)["\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n"];
+export function graphql(source: "\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        membershipMode\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n"): (typeof documents)["\n  query GetSomaBySlug($slug: String!) {\n    getSomaBySlug(slug: $slug) {\n      __typename\n      ... on Soma {\n        id\n        name\n        slug\n        description\n        memberCount\n        membershipMode\n        weeklyVisitorCount\n        coverUrl\n      }\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query GetAllSomas {\n    getAllSomas {\n      id\n      name\n      slug\n      description\n      memberCount\n      weeklyVisitorCount\n      coverUrl\n    }\n  }\n"): (typeof documents)["\n  query GetAllSomas {\n    getAllSomas {\n      id\n      name\n      slug\n      description\n      memberCount\n      weeklyVisitorCount\n      coverUrl\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query MySomaMembership($somaId: String!) {\n    mySomaMembership(somaId: $somaId) {\n      id\n      status\n    }\n  }\n"): (typeof documents)["\n  query MySomaMembership($somaId: String!) {\n    mySomaMembership(somaId: $somaId) {\n      id\n      status\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation JoinSoma($somaId: String!) {\n    joinSoma(somaId: $somaId) {\n      id\n      status\n    }\n  }\n"): (typeof documents)["\n  mutation JoinSoma($somaId: String!) {\n    joinSoma(somaId: $somaId) {\n      id\n      status\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

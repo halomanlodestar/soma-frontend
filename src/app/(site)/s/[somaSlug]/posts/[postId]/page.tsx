@@ -2,7 +2,7 @@
 
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import {
@@ -40,14 +40,24 @@ export default function PostPage({ params }: PostPageProps) {
     error: postError,
     isNotFound,
   } = useGetPostById(postId);
-  const { data: postAttachments } = useGetPostAttachments(postId);
+  const { data: postAttachments, isLoading: attachmentsLoading } =
+    useGetPostAttachments(postId);
   const {
     data: comments,
     isLoading: commentsLoading,
   } = useGetComments(postId);
   const { vote, removeVote } = useVote();
-  const { isAuthenticated, requestAuth } = useAuthPrompt();
+  const { requestAuth } = useAuthPrompt();
   const [isUpvoteConfirming, setIsUpvoteConfirming] = useState(false);
+
+  // The anchor may not exist yet when Next.js first processes the hash.
+  useEffect(() => {
+    if (!post?.id || postLoading || attachmentsLoading || commentsLoading)
+      return;
+    if (window.location.hash === "#thoughts") {
+      document.getElementById("thoughts")?.scrollIntoView({ block: "start" });
+    }
+  }, [post?.id, postLoading, attachmentsLoading, commentsLoading]);
 
   if (postLoading) {
     return (
@@ -145,7 +155,9 @@ export default function PostPage({ params }: PostPageProps) {
 
   const scrollToThoughts = () => {
     document.getElementById("thoughts")?.scrollIntoView({
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
       block: "start",
     });
   };
@@ -260,28 +272,16 @@ export default function PostPage({ params }: PostPageProps) {
                 <span>{post.stats.comments} thoughts</span>
               </Button>
 
-              {isAuthenticated ? (
-                <ShareDialog url={shareUrl}>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-8 gap-2 px-3 text-muted-foreground hover:bg-accent/30 hover:text-foreground lg:justify-start"
-                  >
-                    <Share2 data-icon="inline-start" />
-                    <span>Share</span>
-                  </Button>
-                </ShareDialog>
-              ) : (
+              <ShareDialog url={shareUrl}>
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => requestAuth("share")}
                   className="h-8 gap-2 px-3 text-muted-foreground hover:bg-accent/30 hover:text-foreground lg:justify-start"
                 >
                   <Share2 data-icon="inline-start" />
                   <span>Share</span>
                 </Button>
-              )}
+              </ShareDialog>
 
               <ReportEntryPoint
                 subject="work"
@@ -293,7 +293,7 @@ export default function PostPage({ params }: PostPageProps) {
 
           <section
             id="thoughts"
-            className="mt-16 max-w-3xl border-t border-border pt-8 sm:mt-20 sm:pt-10"
+            className="mt-16 max-w-3xl scroll-mt-20 border-t border-border pt-8 sm:mt-20 sm:pt-10"
           >
             <CommentTree
               comments={comments}

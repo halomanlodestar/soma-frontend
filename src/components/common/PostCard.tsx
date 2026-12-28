@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/hover-card";
 import { Post } from "@/modules/post/types";
 import { ShareDialog } from "./ShareDialog";
+import { absoluteUrl } from "@/lib/metadata";
 import { useVote } from "@/modules/post/api/useVote";
 import { useAuthPrompt } from "@/components/providers/AuthPromptProvider";
 import { PostAttachments } from "@/modules/post/components/PostAttachments";
@@ -31,7 +32,7 @@ interface PostCardProps {
 
 export function PostCard({ post }: PostCardProps) {
   const { vote, removeVote } = useVote();
-  const { isAuthenticated, requestAuth } = useAuthPrompt();
+  const { requestAuth } = useAuthPrompt();
   const { data: fetchedAttachments } = useGetPostAttachments(
     post.id,
     post.attachments !== undefined,
@@ -40,7 +41,7 @@ export function PostCard({ post }: PostCardProps) {
   const timeAgo = formatDistanceToNow(new Date(post.createdAt), {
     addSuffix: true,
   });
-  const shareUrl = `https://soma.art/p/${post.id}`;
+  const postHref = `/s/${post.soma.slug}/posts/${post.id}`;
 
   const hasUpvoted = post.userVoteValue === 1;
   const hasDownvoted = post.userVoteValue === -1;
@@ -190,7 +191,7 @@ export function PostCard({ post }: PostCardProps) {
 
       {/* Content */}
       <Link
-        href={`/s/${post.soma.slug}/posts/${post.id}`}
+        href={postHref}
         className="group flex cursor-pointer flex-col gap-2.5"
       >
         <h2 className="font-heading text-lg font-medium leading-snug tracking-[-0.025em] text-foreground transition-colors group-hover:text-primary sm:text-xl">
@@ -204,7 +205,7 @@ export function PostCard({ post }: PostCardProps) {
       <PostAttachments
         attachments={displayAttachments}
         postTitle={post.title}
-        postHref={`/s/${post.soma.slug}/posts/${post.id}`}
+        postHref={postHref}
       />
 
       {/* Interaction Row */}
@@ -241,36 +242,30 @@ export function PostCard({ post }: PostCardProps) {
         {/* Secondary Actions */}
         <div className="flex items-center overflow-hidden rounded-lg border border-border bg-muted/40">
           <Button
+            asChild
             variant="ghost"
             size="sm"
             className="h-9 gap-2 rounded-none px-3 text-muted-foreground hover:bg-accent hover:text-foreground"
           >
-            <MessageCircle className="size-4.5" />
-            <span className="text-xs font-medium">{post.stats.comments}</span>
+            <Link
+              href={`${postHref}#thoughts`}
+              aria-label={`View comments on ${post.title}`}
+            >
+              <MessageCircle className="size-4.5" />
+              <span className="text-xs font-medium">{post.stats.comments}</span>
+            </Link>
           </Button>
 
-          {isAuthenticated ? (
-            <ShareDialog url={shareUrl}>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label="Share this work"
-                className="h-9 rounded-none border-l border-border px-3 text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                <Share2 className="size-4.5" />
-              </Button>
-            </ShareDialog>
-          ) : (
+          <ShareDialog url={absoluteUrl(postHref)}>
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => requestAuth("share")}
               aria-label="Share this work"
               className="h-9 rounded-none border-l border-border px-3 text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <Share2 className="size-4.5" />
             </Button>
-          )}
+          </ShareDialog>
         </div>
       </div>
     </article>

@@ -23,7 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-type AuthAction = "support" | "follow" | "share";
+type AuthAction = "support" | "follow" | "share" | "join";
 
 const promptCopy: Record<
   AuthAction,
@@ -42,6 +42,12 @@ const promptCopy: Record<
     description:
       "Sign in to follow their work and return to the ideas, images, and process you want to keep close.",
     cta: "Sign in to follow",
+  },
+  join: {
+    eyebrow: "Join a Soma",
+    title: "Want to join this community?",
+    description: "Sign in to join this Soma and take part in the conversation.",
+    cta: "Sign in to join",
   },
   share: {
     eyebrow: "Pass it on",

@@ -46,7 +46,6 @@ export function SomaCard({ soma }: SomaCardProps) {
           <HoverCardTrigger asChild>
             <span
               className="text-sm font-bold tracking-tight text-foreground truncate group-hover:text-primary transition-colors cursor-pointer block"
-              onClick={(e) => e.preventDefault()}
             >
               {soma.name}
             </span>

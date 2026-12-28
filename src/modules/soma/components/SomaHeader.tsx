@@ -1,8 +1,14 @@
 /** @format */
 
+"use client";
+
 import Image from "next/image";
 import { Eye, Users } from "lucide-react";
-import { Soma } from "@/modules/soma/types";
+import { toast } from "sonner";
+
+import { useAuthPrompt } from "@/components/providers/AuthPromptProvider";
+import { useSomaMembership } from "@/modules/soma/api/useSomaMembership";
+import type { Soma } from "@/modules/soma/types";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -76,12 +82,54 @@ export function SomaHeader({ soma, isLoading }: SomaHeaderProps) {
           </div>
 
           <div className="shrink-0">
-            <Button className="px-5">
-              Join Soma
-            </Button>
+            <JoinSomaButton soma={soma} />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+const membershipLabels = {
+  ACTIVE: "Joined",
+  PENDING: "Request pending",
+  SUSPENDED: "Suspended",
+};
+
+function JoinSomaButton({ soma }: { soma: Soma }) {
+  const { isAuthenticated, requestAuth } = useAuthPrompt();
+  const { status, loading, error, join, joining } = useSomaMembership(
+    soma.id,
+    isAuthenticated,
+  );
+  const statusLabel = status && status !== "LEFT" ? membershipLabels[status] : null;
+  const inviteOnly = soma.membershipMode === "INVITE_ONLY";
+  const requestOnly = soma.membershipMode === "REQUEST";
+
+  const handleJoin = () =>
+    requestAuth("join", () => {
+      if (error) {
+        toast.error("Unable to check your membership. Refresh and try again.");
+        return;
+      }
+      void join().catch(() => toast.error("Unable to join this Soma. Please try again."));
+    });
+
+  let label = requestOnly ? "Request to join" : "Join Soma";
+  if (isAuthenticated) {
+    if (loading) label = "Checking membership…";
+    else if (joining) label = requestOnly ? "Requesting…" : "Joining…";
+    else if (statusLabel) label = statusLabel;
+    else if (inviteOnly) label = "Invite only";
+  }
+
+  return (
+    <Button
+      className="px-5"
+      disabled={isAuthenticated && (loading || joining || !!statusLabel || inviteOnly)}
+      onClick={handleJoin}
+    >
+      {label}
+    </Button>
   );
 }
