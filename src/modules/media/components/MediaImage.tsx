@@ -5,6 +5,7 @@
 import { useState } from "react";
 import Image from "next/image";
 
+import { publishedImagePrefix } from "@/lib/published-images";
 import { cn } from "@/lib/utils";
 
 interface MediaImageProps {
@@ -26,7 +27,9 @@ export function MediaImage({
   priority = false,
   className,
 }: MediaImageProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [originalFallback, setOriginalFallback] = useState<string | null>(null);
+  const [settledSrc, setSettledSrc] = useState<string | null>(null);
+  const optimize = src.startsWith(publishedImagePrefix) && originalFallback !== src;
   const hasDimensions =
     typeof width === "number" &&
     width > 0 &&
@@ -49,22 +52,25 @@ export function MediaImage({
         aria-hidden="true"
         className={cn(
           "absolute inset-0 animate-pulse bg-muted-foreground/10 transition-opacity duration-200 motion-reduce:animate-none motion-reduce:transition-none",
-          isLoaded && "opacity-0",
+          settledSrc === src && "opacity-0",
         )}
       />
       <Image
+        key={optimize ? "optimized" : "original"}
         src={src}
         alt={alt}
         width={width}
         height={height}
         sizes={sizes}
         priority={priority}
-        unoptimized
-        onLoad={() => setIsLoaded(true)}
-        className={cn(
-          "relative h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none",
-          isLoaded ? "opacity-100" : "opacity-0",
-        )}
+        unoptimized={!optimize}
+        onLoad={() => setSettledSrc(src)}
+        onError={() => {
+          // A large original can exceed the optimizer's upstream timeout.
+          if (optimize) setOriginalFallback(src);
+          else setSettledSrc(src);
+        }}
+        className="relative h-full w-full object-contain"
       />
     </div>
   );

@@ -85,7 +85,11 @@ export function PostAttachments({
               <Media
                 attachment={attachment}
                 alt={label}
-                sizes="(max-width: 1280px) 100vw, 1280px"
+                sizes={
+                  postHref
+                    ? "(max-width: 1023px) 100vw, (max-width: 1279px) 66vw, 800px"
+                    : "(max-width: 1280px) 100vw, 1280px"
+                }
                 className={`${className} h-auto`}
               />
             );
