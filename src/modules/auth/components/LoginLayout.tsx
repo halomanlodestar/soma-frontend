@@ -4,7 +4,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -70,9 +70,6 @@ export function LoginLayout() {
               </div>
             </figure>
           ))}
-          <div className="absolute bottom-[20%] left-1/2 flex size-16 -translate-x-1/2 -rotate-12 items-center justify-center rounded-full border border-primary-foreground/25 bg-primary-foreground text-primary shadow-[0_12px_24px_rgb(0_0_0/0.16)] xl:size-20">
-            <ArrowUpRight className="size-6 xl:size-7" />
-          </div>
         </div>
       </section>
 
