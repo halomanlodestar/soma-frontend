@@ -38,8 +38,8 @@ export function UserHeader({ user, isLoading }: UserHeaderProps) {
     return (
       <div className="flex w-full flex-col">
         <Skeleton className="h-40 w-full rounded-none sm:h-52" />
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative -mt-12 flex flex-col gap-5 pb-8 sm:-mt-14">
+        <div className="site-wrap">
+          <div className="relative -mt-12 flex flex-col gap-5 pb-8 sm:pb-10 sm:-mt-14">
             <Skeleton className="size-24 rounded-full border-4 border-background sm:size-28" />
             <div className="mt-1 flex flex-col gap-2">
               <Skeleton className="h-8 w-48" />
@@ -80,7 +80,7 @@ export function UserHeader({ user, isLoading }: UserHeaderProps) {
         <div className="absolute inset-0 bg-linear-to-t from-background via-background/25 to-transparent" />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-wrap">
         {/* Profile Avatar & Actions */}
         <div className="relative z-10 -mt-12 flex flex-col gap-4 sm:-mt-14 md:flex-row md:items-end md:justify-between">
           <Avatar className="size-24 rounded-full border-4 border-background bg-card shadow-sm sm:size-28">
@@ -132,7 +132,7 @@ export function UserHeader({ user, isLoading }: UserHeaderProps) {
         {/* User Info */}
         <div className="z-10 mt-5 flex flex-col gap-5 pb-8">
           <div className="flex flex-col gap-1.5">
-            <h1 className="flex items-center gap-2 font-heading text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-4xl">
+            <h1 className="flex flex-wrap items-center gap-2 font-heading text-3xl wrap-anywhere font-medium tracking-[-0.04em] text-foreground sm:text-4xl">
               {user.name}
               {user.isVerified && (
                 <BadgeCheck
@@ -141,10 +141,10 @@ export function UserHeader({ user, isLoading }: UserHeaderProps) {
                 />
               )}
             </h1>
-            <p className="text-sm text-muted-foreground">@{user.username}</p>
+            <p className="text-sm wrap-anywhere text-muted-foreground">@{user.username}</p>
           </div>
 
-          <p className="max-w-2xl text-sm leading-6 text-foreground sm:text-base sm:leading-7">
+          <p className="max-w-2xl text-sm leading-6 wrap-anywhere text-muted-foreground">
             {user.bio}
           </p>
 

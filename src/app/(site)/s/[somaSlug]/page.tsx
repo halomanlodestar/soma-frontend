@@ -22,10 +22,10 @@ export default function SomaPage({ params }: PageProps) {
   const { data: somaPosts, isLoading: postsLoading } = useGetSomaFeed(soma?.id);
 
   return (
-    <div className="min-h-screen bg-background pb-16">
+    <div className="site-page">
       <SomaHeader soma={soma} isLoading={somaLoading} />
 
-      <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:mt-10 sm:px-6 lg:px-8">
+      <div className="site-wrap pt-8 sm:pt-10">
         <Tabs defaultValue="feed" className="w-full">
           <TabsList variant="pill" className="mb-8 w-full sm:w-fit">
             <TabsTrigger value="feed" className="flex-1 sm:flex-none">
@@ -40,8 +40,8 @@ export default function SomaPage({ params }: PageProps) {
             value="feed"
             className="mt-0 focus-visible:outline-none focus-visible:ring-0"
           >
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="flex flex-col lg:col-span-8">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="flex min-w-0 flex-col lg:col-span-8">
                 <div className="flex items-baseline justify-between border-b border-border pb-4">
                   <h2 className="font-heading text-2xl font-medium tracking-[-0.025em]">
                     Recent work

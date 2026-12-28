@@ -28,10 +28,10 @@ export default function UserProfilePage({ params }: UserPageProps) {
   );
 
   return (
-    <div className="flex flex-col min-h-screen bg-background pb-20">
+    <div className="site-page">
       <UserHeader user={user} isLoading={userLoading} />
 
-      <main className="mx-auto mt-8 w-full max-w-7xl px-4 sm:mt-10 sm:px-6 lg:px-8">
+      <main className="site-wrap pt-8 sm:pt-10">
         <Tabs defaultValue="posts" className="w-full">
           <TabsList variant="pill" className="mb-8">
             <TabsTrigger value="posts">Posts</TabsTrigger>

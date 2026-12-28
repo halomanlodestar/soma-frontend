@@ -16,7 +16,7 @@ export default function HomeFeedPage() {
   const { data: somas, isLoading: somasLoading } = useGetSomas();
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+    <main className="site-wrap py-8 sm:py-12">
       <div className="mb-10 flex flex-col justify-between gap-5 border-b border-border pb-8 sm:flex-row sm:items-end">
         <div className="max-w-2xl">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">

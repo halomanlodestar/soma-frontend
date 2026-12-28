@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default function NotFound() {
   return (
-    <main className="relative isolate flex min-h-[calc(100dvh-8rem)] items-center overflow-hidden bg-background px-4 py-16 sm:px-6 lg:px-8">
+    <main className="relative isolate flex min-h-[calc(100dvh-8rem)] items-center overflow-hidden bg-background py-16">
       <div
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         aria-hidden="true"
@@ -22,7 +22,7 @@ export default function NotFound() {
         </p>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl">
+      <div className="site-wrap">
         <section className="max-w-2xl">
           <div className="flex size-12 items-center justify-center rounded-full bg-accent text-primary">
             <Compass className="size-6" aria-hidden="true" />

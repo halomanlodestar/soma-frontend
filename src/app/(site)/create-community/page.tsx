@@ -2,22 +2,15 @@
 
 "use client";
 
+import { PageHeader, PageBody } from "@/components/common/PageLayout";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Globe2, PlusCircle } from "lucide-react";
+import { PlusCircle } from "lucide-react";
 import { toast } from "sonner";
 import * as z from "zod";
 
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
@@ -68,95 +61,78 @@ export default function CreateCommunityPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-20">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 className="font-heading text-3xl font-medium tracking-[-0.035em]">
-            Start a Soma
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Propose a focused room where artists can gather around a shared practice.
-          </p>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-xl">
-              <Globe2 data-icon="inline-start" />
-              Soma details
-            </CardTitle>
-            <CardDescription>
-              Keep the invitation specific enough for the right people to recognise it.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit(onSubmit)}>
-              <FieldGroup>
-                <Controller
-                  control={control}
-                  name="name"
-                  render={({ field }) => (
-                    <Field data-invalid={errors.name ? true : undefined}>
-                      <FieldLabel htmlFor="name">Community name</FieldLabel>
-                      <Input
-                        id="name"
-                        placeholder="e.g. Minimalist Photography"
-                        aria-invalid={errors.name ? true : undefined}
-                        {...field}
-                      />
-                      <FieldDescription>The public name of this Soma.</FieldDescription>
-                      <FieldError errors={errors.name ? [errors.name] : undefined} />
-                    </Field>
-                  )}
-                />
-                <Controller
-                  control={control}
-                  name="slug"
-                  render={({ field }) => (
-                    <Field data-invalid={errors.slug ? true : undefined}>
-                      <FieldLabel htmlFor="slug">Soma URL</FieldLabel>
-                      <Input
-                        id="slug"
-                        placeholder="minimalist-photography"
-                        aria-invalid={errors.slug ? true : undefined}
-                        {...field}
-                      />
-                      <FieldDescription>This becomes `s/{field.value || "your-soma"}`.</FieldDescription>
-                      <FieldError errors={errors.slug ? [errors.slug] : undefined} />
-                    </Field>
-                  )}
-                />
-                <Controller
-                  control={control}
-                  name="description"
-                  render={({ field }) => (
-                    <Field data-invalid={errors.description ? true : undefined}>
-                      <FieldLabel htmlFor="description">Description</FieldLabel>
-                      <Textarea
-                        id="description"
-                        className="min-h-28 resize-none"
-                        placeholder="What is this community about and who is it for?"
-                        aria-invalid={errors.description ? true : undefined}
-                        {...field}
-                      />
-                      <FieldError errors={errors.description ? [errors.description] : undefined} />
-                    </Field>
-                  )}
-                />
-                <FieldError errors={errors.root ? [errors.root] : undefined} />
-              </FieldGroup>
-              <CardFooter className="mt-6 justify-end border-t">
-                <Button type="submit" disabled={isSubmitting}>
-                  <PlusCircle data-icon="inline-start" />
-                  {isSubmitting ? "Creating…" : "Create community"}
-                </Button>
-              </CardFooter>
-            </form>
-          </CardContent>
-        </Card>
-      </main>
-    </div>
+    <main className="site-page">
+      <PageHeader
+        eyebrow="Communities"
+        title="Start a Soma"
+        description="Propose a focused room where artists can gather around a shared practice."
+      />
+      <PageBody className="site-form max-w-2xl">
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <FieldGroup>
+            <Controller
+              control={control}
+              name="name"
+              render={({ field }) => (
+                <Field data-invalid={errors.name ? true : undefined}>
+                  <FieldLabel htmlFor="name">Community name</FieldLabel>
+                  <Input
+                    id="name"
+                    placeholder="e.g. Minimalist Photography"
+                    aria-invalid={errors.name ? true : undefined}
+                    {...field}
+                  />
+                  <FieldDescription>The public name of this Soma.</FieldDescription>
+                  <FieldError errors={errors.name ? [errors.name] : undefined} />
+                </Field>
+              )}
+            />
+            <Controller
+              control={control}
+              name="slug"
+              render={({ field }) => (
+                <Field data-invalid={errors.slug ? true : undefined}>
+                  <FieldLabel htmlFor="slug">Soma URL</FieldLabel>
+                  <Input
+                    id="slug"
+                    placeholder="minimalist-photography"
+                    aria-invalid={errors.slug ? true : undefined}
+                    {...field}
+                  />
+                  <FieldDescription>
+                    This becomes <code className="wrap-anywhere">s/{field.value || "your-soma"}</code>.
+                  </FieldDescription>
+                  <FieldError errors={errors.slug ? [errors.slug] : undefined} />
+                </Field>
+              )}
+            />
+            <Controller
+              control={control}
+              name="description"
+              render={({ field }) => (
+                <Field data-invalid={errors.description ? true : undefined}>
+                  <FieldLabel htmlFor="description">Description</FieldLabel>
+                  <Textarea
+                    id="description"
+                    className="min-h-28 resize-none"
+                    placeholder="What is this community about and who is it for?"
+                    aria-invalid={errors.description ? true : undefined}
+                    {...field}
+                  />
+                  <FieldError errors={errors.description ? [errors.description] : undefined} />
+                </Field>
+              )}
+            />
+            <FieldError errors={errors.root ? [errors.root] : undefined} />
+          </FieldGroup>
+          <div className="mt-10 flex justify-end border-t border-border pt-6">
+            <Button type="submit" disabled={isSubmitting}>
+              <PlusCircle data-icon="inline-start" />
+              {isSubmitting ? "Creating…" : "Create community"}
+            </Button>
+          </div>
+        </form>
+      </PageBody>
+    </main>
   );
 }

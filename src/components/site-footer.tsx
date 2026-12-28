@@ -32,7 +32,7 @@ const footerGroups = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_repeat(3,minmax(0,10rem))] lg:gap-8 lg:px-8">
+      <div className="site-wrap grid gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_repeat(3,minmax(0,10rem))] lg:gap-8">
         <div className="max-w-sm">
           <Link
             href="/"
@@ -63,7 +63,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="site-wrap flex flex-col gap-1 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Soma</p>
           <p>Quality over quantity, always.</p>
         </div>

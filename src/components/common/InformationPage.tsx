@@ -1,3 +1,4 @@
+import { PageHeader, PageBody } from "@/components/common/PageLayout";
 import Link from "next/link";
 
 type InformationSection = {
@@ -21,37 +22,20 @@ export function InformationPage({
   aside,
 }: InformationPageProps) {
   return (
-    <main className="min-h-screen bg-background pb-20">
-      <section className="border-b border-border">
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
-              {eyebrow}
-            </p>
-            <h1 className="mt-3 text-pretty font-heading text-4xl font-medium leading-[1.1] tracking-[-0.05em] text-foreground sm:text-5xl">
-              {title}
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              {intro}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-20 lg:px-8 lg:py-16">
-        <div className="max-w-3xl">
-          <div className="flex flex-col gap-12">
-            {sections.map((section) => (
-              <section key={section.title}>
-                <h2 className="font-heading text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-3xl">
-                  {section.title}
-                </h2>
-                <div className="mt-4 flex flex-col gap-4 text-sm leading-7 text-muted-foreground sm:text-base">
-                  {section.body}
-                </div>
-              </section>
-            ))}
-          </div>
+    <main className="site-page">
+      <PageHeader eyebrow={eyebrow} title={title} description={intro} />
+      <PageBody className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12">
+        <div className="flex min-w-0 max-w-3xl flex-col gap-12 wrap-anywhere">
+          {sections.map((section) => (
+            <section key={section.title}>
+              <h2 className="font-heading text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-3xl">
+                {section.title}
+              </h2>
+              <div className="mt-4 flex flex-col gap-4 text-base leading-7 text-muted-foreground">
+                {section.body}
+              </div>
+            </section>
+          ))}
         </div>
 
         {aside ? (
@@ -59,7 +43,7 @@ export function InformationPage({
             {aside}
           </aside>
         ) : null}
-      </div>
+      </PageBody>
     </main>
   );
 }

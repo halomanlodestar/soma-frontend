@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader, PageBody } from "@/components/common/PageLayout";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -62,48 +63,48 @@ export default function StudioPage() {
   const posts = useMemo(() => data?.myStudioPosts ?? [], [data]);
 
   if (meLoading) {
-    return <StudioSkeleton />;
+    return (
+      <main className="site-page">
+        <PageHeader
+          eyebrow="Your practice"
+          title="Studio"
+          description="Keep track of work that is being prepared and what is already published."
+        />
+        <PageBody>
+          <StudioSkeleton />
+        </PageBody>
+      </main>
+    );
   }
 
   if (!me) {
     return (
-      <main className="mx-auto flex min-h-[60vh] w-full max-w-3xl items-center px-4 py-12 sm:px-6 lg:px-8">
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>Sign in to visit your Studio</CardTitle>
-            <CardDescription>
-              Drafts, review status, and your published work live here.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+      <main className="site-page">
+        <PageHeader
+          eyebrow="Your practice"
+          title="Sign in to visit your Studio"
+          description="Drafts, review status, and your published work live here."
+          action={
             <Button asChild>
               <Link href="/login">Log in</Link>
             </Button>
-          </CardContent>
-        </Card>
+          }
+        />
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-background pb-20">
-      <header className="border-b border-border">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">Your practice</p>
-            <h1 className="mt-3 font-heading text-4xl font-medium tracking-[-0.04em] sm:text-5xl">Studio</h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Keep track of work that is being prepared and what is already
-              published.
-            </p>
-          </div>
-          <ShareWorkButton variant="default" />
-        </div>
-      </header>
-
-      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <main className="site-page">
+      <PageHeader
+        eyebrow="Your practice"
+        title="Studio"
+        description="Keep track of work that is being prepared and what is already published."
+        action={<ShareWorkButton variant="default" />}
+      />
+      <PageBody>
         {error ? (
-          <Card>
+          <Card className="max-w-xl py-5">
             <CardHeader>
               <CardTitle>Studio is unavailable</CardTitle>
               <CardDescription>Refresh and try again in a moment.</CardDescription>
@@ -113,45 +114,65 @@ export default function StudioPage() {
           <StudioSkeleton />
         ) : (
           <Tabs defaultValue="all">
-            <TabsList variant="pill" className="mb-8 max-w-full overflow-x-auto">
+            <TabsList variant="pill" className="mb-8 w-full sm:w-fit">
               {studioTabs.map((tab) => (
-                <TabsTrigger key={tab.value} value={tab.value}>{tab.label}</TabsTrigger>
+                <TabsTrigger key={tab.value} value={tab.value} className="max-sm:basis-[30%]">
+                  {tab.label}
+                </TabsTrigger>
               ))}
             </TabsList>
             {studioTabs.map((tab) => {
-              const visiblePosts = tab.value === "all" ? posts : posts.filter((post) => post.visibility === tab.value);
+              const visiblePosts =
+                tab.value === "all"
+                  ? posts
+                  : posts.filter((post) => post.visibility === tab.value);
 
               return (
                 <TabsContent key={tab.value} value={tab.value} className="mt-0">
                   {visiblePosts.length === 0 ? (
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                          <Sparkles data-icon="inline-start" />
-                          Nothing here yet
-                        </CardTitle>
-                        <CardDescription>
-                          {tab.value === "all" ? "Your next piece can begin with a single image and a few words." : `No work is ${statusLabel(tab.value)} right now.`}
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <ShareWorkButton variant="outline" label="Start a post" />
-                      </CardContent>
-                    </Card>
+                    <section className="flex flex-col items-start border-y border-border py-12 sm:py-16">
+                      <div className="mb-5 flex size-11 items-center justify-center rounded-full bg-accent">
+                        <Sparkles className="size-5 text-primary" aria-hidden="true" />
+                      </div>
+                      <h2 className="font-heading text-2xl font-medium tracking-[-0.03em]">
+                        Nothing here yet
+                      </h2>
+                      <p className="mt-3 mb-6 max-w-sm text-sm leading-6 text-muted-foreground">
+                        {tab.value === "all"
+                          ? "Your next piece can begin with a single image and a few words."
+                          : `No work is ${statusLabel(tab.value)} right now.`}
+                      </p>
+                      <ShareWorkButton variant="outline" label="Start a post" />
+                    </section>
                   ) : (
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                       {visiblePosts.map((post) => (
-                        <Card key={post.id} className="overflow-hidden">
+                        <Card
+                          key={post.id}
+                          className="group overflow-hidden pb-5 transition-colors hover:ring-primary/40"
+                        >
                           {post.mediaUrl && (
-                            <div className="relative aspect-4/3 bg-muted">
-                              <Image src={post.mediaUrl} alt="" fill className="object-cover" />
+                            <div className="relative aspect-4/3 overflow-hidden bg-muted">
+                              <Image
+                                src={post.mediaUrl}
+                                alt=""
+                                fill
+                                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+                              />
                             </div>
                           )}
-                          <CardHeader>
-                            <Badge variant="secondary" className="w-fit capitalize">{statusLabel(post.visibility)}</Badge>
-                            <CardTitle className="line-clamp-2 text-lg">{post.title}</CardTitle>
+                          <CardHeader className={post.mediaUrl ? undefined : "pt-5"}>
+                            <Badge variant="secondary" className="w-fit capitalize">
+                              {statusLabel(post.visibility)}
+                            </Badge>
+                            <CardTitle className="line-clamp-2 text-lg">
+                              {post.title}
+                            </CardTitle>
                             <CardDescription>
-                              s/{post.soma.slug} · updated {formatDistanceToNow(new Date(post.updatedAt), { addSuffix: true })}
+                              s/{post.soma.slug} · updated{" "}
+                              {formatDistanceToNow(new Date(post.updatedAt), {
+                                addSuffix: true,
+                              })}
                             </CardDescription>
                           </CardHeader>
                           <CardContent>
@@ -179,18 +200,19 @@ export default function StudioPage() {
             })}
           </Tabs>
         )}
-      </div>
+      </PageBody>
     </main>
   );
 }
 
 function StudioSkeleton() {
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:px-8">
-      <Skeleton className="h-12 w-52" />
-      <Skeleton className="h-10 w-96" />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, index) => <Skeleton key={index} className="aspect-4/5 w-full" />)}
+    <div className="flex min-w-0 flex-col gap-6">
+      <Skeleton className="mb-4 h-11 w-full max-w-lg" />
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <Skeleton key={index} className="aspect-4/5 w-full" />
+        ))}
       </div>
     </div>
   );

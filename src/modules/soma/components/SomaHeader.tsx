@@ -15,8 +15,8 @@ export function SomaHeader({ soma, isLoading }: SomaHeaderProps) {
   if (isLoading || !soma) {
     return (
       <div className="border-b border-border">
-        <Skeleton className="h-44 w-full rounded-none sm:h-56" />
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Skeleton className="h-40 w-full rounded-none sm:h-52" />
+        <div className="site-wrap">
           <div className="flex flex-col gap-5 py-7 sm:py-9">
             <Skeleton className="h-3 w-24" />
             <div className="flex flex-col gap-3">
@@ -38,7 +38,7 @@ export function SomaHeader({ soma, isLoading }: SomaHeaderProps) {
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="relative h-44 w-full overflow-hidden bg-muted sm:h-56">
+      <div className="relative h-40 w-full overflow-hidden bg-muted sm:h-52">
         {soma.coverUrl && (
           <Image
             src={soma.coverUrl}
@@ -51,16 +51,16 @@ export function SomaHeader({ soma, isLoading }: SomaHeaderProps) {
         <div className="absolute inset-0 bg-linear-to-t from-background via-background/10 to-transparent" />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-7 py-7 sm:py-9 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <p className="text-xs font-medium tracking-[0.14em] text-primary uppercase">
+      <div className="site-wrap">
+        <div className="flex flex-col gap-6 py-8 sm:py-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 max-w-3xl">
+            <p className="text-xs font-medium tracking-[0.16em] text-primary uppercase">
               s/{soma.slug}
             </p>
-            <h1 className="mt-3 font-heading text-4xl font-medium leading-none tracking-[-0.04em] text-foreground sm:text-5xl">
+            <h1 className="mt-3 font-heading text-3xl font-medium tracking-[-0.04em] wrap-anywhere sm:text-4xl">
               {soma.name}
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground wrap-anywhere">
               {soma.description}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">

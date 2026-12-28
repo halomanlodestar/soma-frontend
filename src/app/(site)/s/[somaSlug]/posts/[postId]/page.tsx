@@ -51,8 +51,8 @@ export default function PostPage({ params }: PostPageProps) {
 
   if (postLoading) {
     return (
-      <main className="min-h-screen bg-background pb-24">
-        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <main className="site-page">
+        <div className="site-wrap pt-8 sm:pt-10">
           <Skeleton className="mb-10 h-4 w-36" />
           <div className="flex max-w-3xl flex-col gap-5">
             <Skeleton className="h-5 w-28" />
@@ -72,8 +72,8 @@ export default function PostPage({ params }: PostPageProps) {
 
   if (isNotFound) {
     return (
-      <main className="min-h-screen bg-background pb-24">
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-start px-4 py-24 sm:px-6 lg:px-8">
+      <main className="site-page">
+        <div className="site-wrap flex flex-col items-start py-10 sm:py-14">
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
             Work unavailable
           </p>
@@ -93,8 +93,8 @@ export default function PostPage({ params }: PostPageProps) {
 
   if (postError || !post) {
     return (
-      <main className="min-h-screen bg-background pb-24">
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-start px-4 py-24 sm:px-6 lg:px-8">
+      <main className="site-page">
+        <div className="site-wrap flex flex-col items-start py-10 sm:py-14">
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
             Unable to load work
           </p>
@@ -151,8 +151,8 @@ export default function PostPage({ params }: PostPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-background pb-24">
-      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <main className="site-page">
+      <div className="site-wrap pt-8 sm:pt-10">
         <Link
           href={`/s/${somaSlug}`}
           className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -169,7 +169,7 @@ export default function PostPage({ params }: PostPageProps) {
             >
               s/{post.soma.slug}
             </Link>
-            <h1 className="mt-3 font-heading text-3xl font-medium leading-[1.12] tracking-[-0.045em] text-foreground sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 font-heading text-3xl font-medium leading-[1.12] tracking-[-0.045em] wrap-anywhere text-foreground sm:text-4xl lg:text-5xl">
               {post.title}
             </h1>
 

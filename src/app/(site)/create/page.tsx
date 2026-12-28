@@ -2,6 +2,7 @@
 
 "use client";
 
+import { PageHeader, PageBody } from "@/components/common/PageLayout";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -243,7 +244,7 @@ export default function CreatePostPage() {
     const isValid = await trigger(fields);
     if (!isValid) return;
     setStep(nextStep);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   const onSubmit = async (submission: CreatePostValues) => {
@@ -279,324 +280,325 @@ export default function CreatePostPage() {
   }
 
   return (
-    <FormProvider {...methods}>
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        noValidate
-        className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12"
-      >
-        <div className="mb-8 flex items-center justify-between border-b border-border pb-4">
-          <p className="font-heading text-xl font-medium tracking-[-0.03em] text-foreground">
-            Share work
-          </p>
-          <p className="text-xs text-muted-foreground" aria-live="polite">
+    <main className="site-page">
+      <PageHeader
+        eyebrow="Studio"
+        title="Share work"
+        action={
+          <span className="text-sm text-muted-foreground" aria-live="polite">
             {lastSavedAt ? "Saved locally" : "Local draft"}
-          </p>
-        </div>
-        {step === 1 && (
-          <Controller
-            control={control}
-            name="media"
-            render={({ field }) => (
-              <Field
-                data-invalid={errors.media ? true : undefined}
-                className={cn(
-                  "relative flex aspect-4/3 min-h-92 w-full flex-col items-center justify-center overflow-hidden border border-dashed transition-colors duration-200 sm:min-h-120",
-                  imagePreview
-                    ? "border-border bg-secondary/40"
-                    : isDragging
-                      ? "border-primary bg-primary/10"
-                      : "border-border bg-secondary/40 hover:border-primary/50 hover:bg-secondary",
-                )}
-                onDragOver={(event) => {
-                  event.preventDefault();
-                  setIsDragging(true);
-                }}
-                onDragLeave={(event) => {
-                  event.preventDefault();
-                  setIsDragging(false);
-                }}
-                onDrop={(event) => {
-                  event.preventDefault();
-                  setIsDragging(false);
-                  setUploadedImage(event.dataTransfer.files?.[0] ?? null);
-                }}
-              >
-                {imagePreview && uploadedFile ? (
-                  <>
-                    <Image
-                      src={imagePreview}
-                      alt={`Preview of ${uploadedFile.name}`}
-                      fill
-                      className="object-contain p-5 sm:p-7"
-                      unoptimized
-                    />
-                    <div className="absolute top-5 right-5 flex gap-2 sm:top-7 sm:right-7">
-                      <Dialog>
-                        <DialogTrigger asChild>
+          </span>
+        }
+      />
+      <PageBody className="site-form max-w-5xl">
+        <FormProvider {...methods}>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate>
+            {step === 1 && (
+              <Controller
+                control={control}
+                name="media"
+                render={({ field }) => (
+                  <Field
+                    data-invalid={errors.media ? true : undefined}
+                    className={cn(
+                      "step-enter group relative flex min-h-80 w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 motion-safe:transition-colors motion-safe:duration-200 sm:min-h-96 lg:min-h-104",
+                      imagePreview
+                        ? "border-border bg-secondary/40"
+                        : isDragging
+                          ? "border-primary bg-primary/10"
+                          : "border-border bg-secondary/40 hover:border-primary/50 hover:bg-secondary",
+                    )}
+                    onDragOver={(event) => {
+                      event.preventDefault();
+                      setIsDragging(true);
+                    }}
+                    onDragLeave={(event) => {
+                      event.preventDefault();
+                      setIsDragging(false);
+                    }}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      setIsDragging(false);
+                      setUploadedImage(event.dataTransfer.files?.[0] ?? null);
+                    }}
+                  >
+                    {imagePreview && uploadedFile ? (
+                      <>
+                        <Image
+                          src={imagePreview}
+                          alt={`Preview of ${uploadedFile.name}`}
+                          fill
+                          className="object-contain p-5 sm:p-7"
+                          unoptimized
+                        />
+                        <div className="absolute top-5 right-5 flex gap-2 sm:top-7 sm:right-7">
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="icon-sm"
+                                aria-label="Inspect uploaded image"
+                                className="bg-background/90"
+                              >
+                                <Info />
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="gap-0 p-0 sm:max-w-sm">
+                              <DialogHeader className="border-b border-border px-6 pt-6 pb-5">
+                                <DialogTitle className="text-xl tracking-[-0.025em]">
+                                  {uploadedFile.name}
+                                </DialogTitle>
+                                <DialogDescription className="mt-1 text-sm">
+                                  {(uploadedFile.size / 1024 / 1024).toFixed(2)} MB
+                                </DialogDescription>
+                              </DialogHeader>
+                              <div className="grid grid-cols-2 gap-4 px-6 py-5 text-sm">
+                                <div>
+                                  <p className="text-xs text-muted-foreground">
+                                    Type
+                                  </p>
+                                  <p className="mt-1 font-medium">
+                                    {uploadedFile.type || "Image"}
+                                  </p>
+                                </div>
+                                <div>
+                                  <p className="text-xs text-muted-foreground">
+                                    Size
+                                  </p>
+                                  <p className="mt-1 font-medium">
+                                    {(uploadedFile.size / 1024 / 1024).toFixed(2)}{" "}
+                                    MB
+                                  </p>
+                                </div>
+                              </div>
+                            </DialogContent>
+                          </Dialog>
                           <Button
                             type="button"
                             variant="outline"
                             size="icon-sm"
-                            aria-label="Inspect uploaded image"
-                            className="bg-background/90"
+                            aria-label="Remove uploaded image"
+                            onClick={() => setUploadedImage(null)}
+                            className="bg-background/90 text-destructive hover:text-destructive"
                           >
-                            <Info />
+                            <Trash2 />
                           </Button>
-                        </DialogTrigger>
-                        <DialogContent className="gap-0 p-0 sm:max-w-sm">
-                          <DialogHeader className="border-b border-border px-6 pt-6 pb-5">
-                            <DialogTitle className="text-xl tracking-[-0.025em]">
-                              {uploadedFile.name}
-                            </DialogTitle>
-                            <DialogDescription className="mt-1 text-sm">
-                              {(uploadedFile.size / 1024 / 1024).toFixed(2)} MB
-                            </DialogDescription>
-                          </DialogHeader>
-                          <div className="grid grid-cols-2 gap-4 px-6 py-5 text-sm">
-                            <div>
-                              <p className="text-xs text-muted-foreground">
-                                Type
-                              </p>
-                              <p className="mt-1 font-medium">
-                                {uploadedFile.type || "Image"}
-                              </p>
-                            </div>
-                            <div>
-                              <p className="text-xs text-muted-foreground">
-                                Size
-                              </p>
-                              <p className="mt-1 font-medium">
-                                {(uploadedFile.size / 1024 / 1024).toFixed(2)}{" "}
-                                MB
-                              </p>
-                            </div>
-                          </div>
-                        </DialogContent>
-                      </Dialog>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon-sm"
-                        aria-label="Remove uploaded image"
-                        onClick={() => setUploadedImage(null)}
-                        className="bg-background/90 text-destructive hover:text-destructive"
-                      >
-                        <Trash2 />
-                      </Button>
-                    </div>
-                  </>
-                ) : (
-                  <div className="pointer-events-none flex flex-col items-center justify-center p-6 text-center">
-                    <div className="mb-5 flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                      <ImageIcon className="size-5" />
-                    </div>
-                    <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-foreground">
-                      Bring your work in
-                    </h2>
-                    <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
-                      Drop an image here, or choose one from your device. JPEG,
-                      PNG, or WebP up to 20MB.
+                        </div>
+                      </>
+                    ) : (
+                      <div className="pointer-events-none flex flex-col items-center justify-center p-6 text-center">
+                        <div className="mb-5 flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1">
+                          <ImageIcon className="size-5" />
+                        </div>
+                        <h2 className="font-heading text-2xl font-medium tracking-[-0.02em] text-foreground">
+                          Bring your work in
+                        </h2>
+                        <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
+                          Drop an image here, or choose one from your device. JPEG,
+                          PNG, or WebP up to 20MB.
+                        </p>
+                      </div>
+                    )}
+                    {!imagePreview && (
+                      <>
+                        <FieldLabel htmlFor="media" className="sr-only">
+                          Artwork image
+                        </FieldLabel>
+                        <input
+                          id="media"
+                          name={field.name}
+                          ref={field.ref}
+                          type="file"
+                          accept={acceptedImageTypes.join(",")}
+                          aria-invalid={errors.media ? true : undefined}
+                          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                          onBlur={field.onBlur}
+                          onChange={(event) =>
+                            setUploadedImage(event.target.files?.[0] ?? null)
+                          }
+                        />
+                      </>
+                    )}
+                    <FieldError
+                      errors={errors.media ? [errors.media] : undefined}
+                      className="absolute right-4 bottom-4 left-4 bg-background/90 px-3 py-2 text-center"
+                    />
+                  </Field>
+                )}
+              />
+            )}
+
+            {step === 2 && (
+              <div key={step} className="step-enter grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+                <PreviewPanel imagePreview={imagePreview} title={values.title} />
+                <FieldGroup className="gap-7">
+                  <Controller
+                    control={control}
+                    name="title"
+                    render={({ field }) => (
+                      <Field data-invalid={errors.title ? true : undefined}>
+                        <FieldLabel htmlFor="title">Title</FieldLabel>
+                        <Input
+                          id="title"
+                          placeholder="Give the work a name"
+                          aria-invalid={errors.title ? true : undefined}
+                          className="h-11 text-base"
+                          {...field}
+                        />
+                        <FieldError
+                          errors={errors.title ? [errors.title] : undefined}
+                        />
+                      </Field>
+                    )}
+                  />
+                  <Controller
+                    control={control}
+                    name="content"
+                    render={({ field }) => (
+                      <Field data-invalid={errors.content ? true : undefined}>
+                        <FieldLabel htmlFor="content">
+                          The story behind it
+                        </FieldLabel>
+                        <Textarea
+                          id="content"
+                          placeholder="What drew you to this? What should someone notice, wonder about, or know about the process?"
+                          aria-invalid={errors.content ? true : undefined}
+                          className="min-h-56 resize-y p-3 text-base leading-7"
+                          {...field}
+                        />
+                        <FieldDescription>
+                          A little context helps the right people linger with the
+                          work.
+                        </FieldDescription>
+                        <FieldError
+                          errors={errors.content ? [errors.content] : undefined}
+                        />
+                      </Field>
+                    )}
+                  />
+                </FieldGroup>
+              </div>
+            )}
+
+            {step === 3 && (
+              <div key={step} className="step-enter grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+                <PreviewPanel imagePreview={imagePreview} title={values.title} />
+                <FieldGroup className="gap-8">
+                  <Controller
+                    control={control}
+                    name="somaId"
+                    render={({ field }) => (
+                      <Field data-invalid={errors.somaId ? true : undefined}>
+                        <FieldLabel htmlFor="somaId">Choose a Soma</FieldLabel>
+                        <Select
+                          onValueChange={field.onChange}
+                          value={field.value}
+                          disabled={somasLoading}
+                        >
+                          <SelectTrigger
+                            id="somaId"
+                            aria-invalid={errors.somaId ? true : undefined}
+                            className="h-11"
+                          >
+                            <SelectValue placeholder="Select a Soma to post in" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {somas?.map((soma) => (
+                                <SelectItem key={soma.id} value={soma.id}>
+                                  s/{soma.slug} — {soma.name}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                        <FieldDescription>
+                          Find the room where this work belongs.
+                        </FieldDescription>
+                        <FieldError
+                          errors={errors.somaId ? [errors.somaId] : undefined}
+                        />
+                      </Field>
+                    )}
+                  />
+                  <div className="border-y border-border py-5">
+                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
+                      Ready to share
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      Your work will be prepared and published once its media is
+                      ready.
                     </p>
                   </div>
-                )}
-                {!imagePreview && (
-                  <>
-                    <FieldLabel htmlFor="media" className="sr-only">
-                      Artwork image
-                    </FieldLabel>
-                    <Input
-                      id="media"
-                      name={field.name}
-                      ref={field.ref}
-                      type="file"
-                      accept={acceptedImageTypes.join(",")}
-                      aria-invalid={errors.media ? true : undefined}
-                      className="absolute inset-0 size-full cursor-pointer border-0 opacity-0"
-                      onBlur={field.onBlur}
-                      onChange={(event) =>
-                        setUploadedImage(event.target.files?.[0] ?? null)
-                      }
-                    />
-                  </>
-                )}
-                <FieldError
-                  errors={errors.media ? [errors.media] : undefined}
-                  className="absolute right-4 bottom-4 left-4 bg-background/90 px-3 py-2 text-center"
-                />
-              </Field>
-            )}
-          />
-        )}
-
-        {step === 2 && (
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-            <PreviewPanel imagePreview={imagePreview} title={values.title} />
-            <FieldGroup className="gap-7">
-              <Controller
-                control={control}
-                name="title"
-                render={({ field }) => (
-                  <Field data-invalid={errors.title ? true : undefined}>
-                    <FieldLabel htmlFor="title">Title</FieldLabel>
-                    <Input
-                      id="title"
-                      placeholder="Give the work a name"
-                      aria-invalid={errors.title ? true : undefined}
-                      className="h-11 text-base"
-                      {...field}
-                    />
-                    <FieldError
-                      errors={errors.title ? [errors.title] : undefined}
-                    />
-                  </Field>
-                )}
-              />
-              <Controller
-                control={control}
-                name="content"
-                render={({ field }) => (
-                  <Field data-invalid={errors.content ? true : undefined}>
-                    <FieldLabel htmlFor="content">
-                      The story behind it
-                    </FieldLabel>
-                    <Textarea
-                      id="content"
-                      placeholder="What drew you to this? What should someone notice, wonder about, or know about the process?"
-                      aria-invalid={errors.content ? true : undefined}
-                      className="min-h-56 resize-y p-3 text-base leading-7"
-                      {...field}
-                    />
-                    <FieldDescription>
-                      A little context helps the right people linger with the
-                      work.
-                    </FieldDescription>
-                    <FieldError
-                      errors={errors.content ? [errors.content] : undefined}
-                    />
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </div>
-        )}
-
-        {step === 3 && (
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-            <PreviewPanel imagePreview={imagePreview} title={values.title} />
-            <FieldGroup className="gap-8">
-              <Controller
-                control={control}
-                name="somaId"
-                render={({ field }) => (
-                  <Field data-invalid={errors.somaId ? true : undefined}>
-                    <FieldLabel htmlFor="somaId">Choose a Soma</FieldLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      value={field.value}
-                      disabled={somasLoading}
-                    >
-                      <SelectTrigger
-                        id="somaId"
-                        aria-invalid={errors.somaId ? true : undefined}
-                        className="h-11"
-                      >
-                        <SelectValue placeholder="Select a Soma to post in" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {somas?.map((soma) => (
-                            <SelectItem key={soma.id} value={soma.id}>
-                              s/{soma.slug} — {soma.name}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                    <FieldDescription>
-                      Find the room where this work belongs.
-                    </FieldDescription>
-                    <FieldError
-                      errors={errors.somaId ? [errors.somaId] : undefined}
-                    />
-                  </Field>
-                )}
-              />
-              <div className="border-y border-border py-5">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
-                  Ready to share
-                </p>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  Your work will be prepared and published once its media is
-                  ready.
-                </p>
+                </FieldGroup>
               </div>
-            </FieldGroup>
-          </div>
-        )}
+            )}
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            className="flex items-center gap-3"
-            aria-label={`Step ${step} of 3`}
-          >
-            <span className="text-xs text-muted-foreground">
-              Step {step} of 3
-            </span>
-            <span className="flex gap-1.5" aria-hidden="true">
-              {steps.map((item) => (
-                <span
-                  key={item.id}
-                  className={cn(
-                    "h-1 w-6 rounded-full",
-                    item.id <= step ? "bg-primary" : "bg-border",
-                  )}
-                />
-              ))}
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-3 sm:justify-end">
-            {step > 1 && (
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => setStep((step - 1) as Step)}
+            <div className="mt-10 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <div
+                className="flex items-center gap-3"
+                aria-live="polite"
               >
-                <ArrowLeft data-icon="inline-start" />
-                Back
-              </Button>
-            )}
-            {step < 3 ? (
-              <Button
-                type="button"
-                onClick={() => void continueTo((step + 1) as Step)}
-              >
-                Continue
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-            ) : (
-              <Button type="submit" disabled={isSubmitting}>
-                {isSubmitting && (
-                  <UploadCloud
-                    data-icon="inline-start"
-                    className="animate-pulse"
-                  />
+                <span className="text-xs text-muted-foreground">
+                  Step {step} of 3
+                </span>
+                <span className="flex gap-1.5" aria-hidden="true">
+                  {steps.map((item) => (
+                    <span
+                      key={item.id}
+                      className={cn(
+                        "h-1 w-6 rounded-full motion-safe:transition-colors motion-safe:duration-300",
+                        item.id <= step ? "bg-primary" : "bg-border",
+                      )}
+                    />
+                  ))}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-3 sm:justify-end">
+                {step > 1 && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    onClick={() => setStep((step - 1) as Step)}
+                  >
+                    <ArrowLeft data-icon="inline-start" />
+                    Back
+                  </Button>
                 )}
-                {uploadProgress !== null
-                  ? `Uploading ${uploadProgress}%`
-                  : isSubmitting
-                    ? "Preparing work…"
-                    : "Publish work"}
-              </Button>
-            )}
-          </div>
-        </div>
-        <FieldError
-          errors={errors.root ? [errors.root] : undefined}
-          className="mt-4"
-        />
-      </form>
-    </FormProvider>
+                {step < 3 ? (
+                  <Button
+                    type="button"
+                    onClick={() => void continueTo((step + 1) as Step)}
+                  >
+                    Continue
+                    <ArrowRight data-icon="inline-end" />
+                  </Button>
+                ) : (
+                  <Button type="submit" disabled={isSubmitting}>
+                    {isSubmitting && (
+                      <UploadCloud
+                        data-icon="inline-start"
+                        className="animate-pulse"
+                      />
+                    )}
+                    {uploadProgress !== null
+                      ? `Uploading ${uploadProgress}%`
+                      : isSubmitting
+                        ? "Preparing work…"
+                        : "Publish work"}
+                  </Button>
+                )}
+              </div>
+            </div>
+            <FieldError
+              errors={errors.root ? [errors.root] : undefined}
+              className="mt-4"
+            />
+          </form>
+        </FormProvider>
+      </PageBody>
+    </main>
   );
 }
 
@@ -608,7 +610,7 @@ function PreviewPanel({
   title?: string;
 }) {
   return (
-    <div className="relative aspect-4/3 overflow-hidden border border-border bg-secondary/40">
+    <div className="relative aspect-4/3 overflow-hidden rounded-xl border border-border bg-secondary/40">
       {imagePreview ? (
         <Image
           src={imagePreview}
@@ -628,10 +630,11 @@ function PreviewPanel({
 
 function CreateSkeleton() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6">
-      <Skeleton className="h-5 w-24" />
-      <Skeleton className="mt-4 h-12 w-72" />
-      <Skeleton className="mt-10 aspect-4/3 w-full" />
+    <main className="site-page">
+      <PageHeader eyebrow="Studio" title="Share work" />
+      <PageBody className="max-w-5xl">
+        <Skeleton className="min-h-80 w-full rounded-xl sm:min-h-96 lg:min-h-104" />
+      </PageBody>
     </main>
   );
 }

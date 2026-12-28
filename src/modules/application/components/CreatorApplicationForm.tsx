@@ -110,7 +110,7 @@ export function CreatorApplicationForm() {
     const isValid = await trigger(fields);
     if (!isValid) return;
     setStep(nextStep);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   const onSubmit = async (values: ApplicationValues) => {
@@ -152,13 +152,8 @@ export function CreatorApplicationForm() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="mb-8 flex items-center justify-between border-b border-border pb-4">
-          <p className="font-heading text-xl font-medium tracking-[-0.03em]">Creator application</p>
-          <p className="text-xs text-muted-foreground">A considered review, at your pace</p>
-        </div>
-
         {step === 1 && (
-          <FieldSet>
+          <FieldSet key={step} className="step-enter">
             <FieldLegend>Your Soma</FieldLegend>
             <FieldDescription>Start with the community where you would like to share your work as a creator.</FieldDescription>
             <FieldGroup className="mt-6">
@@ -184,7 +179,7 @@ export function CreatorApplicationForm() {
         )}
 
         {step === 2 && (
-          <FieldSet>
+          <FieldSet key={step} className="step-enter">
             <FieldLegend>Your work</FieldLegend>
             <FieldDescription>Show us the contours of your practice. Clear links and a little process are more useful than a polished pitch.</FieldDescription>
             <FieldGroup className="mt-6 gap-7">
@@ -196,7 +191,7 @@ export function CreatorApplicationForm() {
         )}
 
         {step === 3 && (
-          <FieldSet>
+          <FieldSet key={step} className="step-enter">
             <FieldLegend>In your own words</FieldLegend>
             <FieldDescription>Tell us what guides your practice and what you hope to bring to this Soma.</FieldDescription>
             <FieldGroup className="mt-6 gap-7">
@@ -207,9 +202,9 @@ export function CreatorApplicationForm() {
         )}
 
         <div className="mt-10 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3" aria-label={`Step ${step} of 3`}>
+          <div className="flex items-center gap-3" aria-live="polite">
             <span className="text-xs text-muted-foreground">Step {step} of 3</span>
-            <span className="flex gap-1.5" aria-hidden="true">{steps.map((item, index) => <span key={item} className={cn("h-1 w-6 rounded-full", index < step ? "bg-primary" : "bg-border")} />)}</span>
+            <span className="flex gap-1.5" aria-hidden="true">{steps.map((item, index) => <span key={item} className={cn("h-1 w-6 rounded-full motion-safe:transition-colors motion-safe:duration-300", index < step ? "bg-primary" : "bg-border")} />)}</span>
           </div>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
             {step > 1 && <Button type="button" variant="ghost" onClick={() => setStep((step - 1) as Step)}><ArrowLeft data-icon="inline-start" />Back</Button>}
@@ -223,5 +218,5 @@ export function CreatorApplicationForm() {
 }
 
 function SignInToApply() {
-  return <section className="border-y border-border py-14 text-center"><FileText className="mx-auto size-6 text-primary" /><h2 className="mt-5 font-heading text-2xl font-medium tracking-[-0.03em]">Sign in to apply</h2><p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">Creatorship applications are tied to your Soma account, so we can keep the review thoughtful and personal.</p><Button asChild className="mt-6"><Link href="/login">Sign in to Soma<ArrowRight data-icon="inline-end" /></Link></Button></section>;
+  return <section className="flex flex-col items-start py-4"><FileText className="size-6 text-primary" /><h2 className="mt-5 font-heading text-2xl font-medium tracking-[-0.03em]">Sign in to apply</h2><p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">Creatorship applications are tied to your Soma account, so we can keep the review thoughtful and personal.</p><Button asChild className="mt-6"><Link href="/login">Sign in to Soma<ArrowRight data-icon="inline-end" /></Link></Button></section>;
 }

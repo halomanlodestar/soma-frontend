@@ -103,7 +103,7 @@ export default function HeaderBlock() {
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-border bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex h-18 w-full max-w-7xl items-center px-4 sm:px-6">
+      <div className="site-wrap flex h-18 items-center">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2"

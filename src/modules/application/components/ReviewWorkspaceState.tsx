@@ -15,8 +15,8 @@ export function ReviewWorkspaceState({
   return (
     <section
       className={cn(
-        "flex flex-col items-center border-y border-border text-center",
-        compact ? "py-16" : "mt-8 py-20",
+        "flex flex-col items-center border-b border-border text-center",
+        compact ? "py-10 lg:border-b-0" : "py-16",
       )}
     >
       <ClipboardCheck className="size-6 text-primary" />
@@ -32,7 +32,7 @@ export function ReviewWorkspaceState({
 
 export function ReviewWorkspaceSkeleton() {
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+    <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
       <div className="flex flex-col gap-3">
         <Skeleton className="h-6 w-24" />
         <Skeleton className="h-18 w-full" />
