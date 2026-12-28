@@ -2,7 +2,7 @@
 
 "use client";
 
-import Image from "next/image";
+import { CoverBanner } from "@/components/common/CoverBanner";
 import Link from "next/link";
 import { BadgeCheck, CalendarDays, Check, Trophy } from "lucide-react";
 import { format } from "date-fns";
@@ -37,7 +37,7 @@ export function UserHeader({ user, isLoading }: UserHeaderProps) {
   if (isLoading || !user) {
     return (
       <div className="flex w-full flex-col">
-        <Skeleton className="h-40 w-full rounded-none sm:h-52" />
+        <CoverBanner loading alt="" />
         <div className="site-wrap">
           <div className="relative -mt-12 flex flex-col gap-5 pb-8 sm:pb-10 sm:-mt-14">
             <Skeleton className="size-24 rounded-full border-4 border-background sm:size-28" />
@@ -66,19 +66,7 @@ export function UserHeader({ user, isLoading }: UserHeaderProps) {
 
   return (
     <section className="flex w-full flex-col border-b border-border bg-background">
-      {/* Cover Image */}
-      <div className="relative h-40 w-full overflow-hidden bg-muted sm:h-52">
-        {user.coverUrl && (
-          <Image
-            src={user.coverUrl}
-            alt={`${user.name}'s profile cover`}
-            fill
-            className="object-cover opacity-80"
-            priority
-          />
-        )}
-        <div className="absolute inset-0 bg-linear-to-t from-background via-background/25 to-transparent" />
-      </div>
+      <CoverBanner src={user.coverUrl} alt={`${user.name}'s profile cover`} />
 
       <div className="site-wrap">
         {/* Profile Avatar & Actions */}

@@ -2,7 +2,7 @@
 
 "use client";
 
-import Image from "next/image";
+import { CoverBanner } from "@/components/common/CoverBanner";
 import { Eye, Users } from "lucide-react";
 import { toast } from "sonner";
 
@@ -21,7 +21,7 @@ export function SomaHeader({ soma, isLoading }: SomaHeaderProps) {
   if (isLoading || !soma) {
     return (
       <div className="border-b border-border">
-        <Skeleton className="h-40 w-full rounded-none sm:h-52" />
+        <CoverBanner loading alt="" />
         <div className="site-wrap">
           <div className="flex flex-col gap-5 py-7 sm:py-9">
             <Skeleton className="h-3 w-24" />
@@ -44,18 +44,7 @@ export function SomaHeader({ soma, isLoading }: SomaHeaderProps) {
 
   return (
     <section className="border-b border-border bg-background">
-      <div className="relative h-40 w-full overflow-hidden bg-muted sm:h-52">
-        {soma.coverUrl && (
-          <Image
-            src={soma.coverUrl}
-            alt={`${soma.name} cover`}
-            fill
-            className="object-cover object-center"
-            priority
-          />
-        )}
-        <div className="absolute inset-0 bg-linear-to-t from-background via-background/10 to-transparent" />
-      </div>
+      <CoverBanner src={soma.coverUrl} alt={`${soma.name} cover`} />
 
       <div className="site-wrap">
         <div className="flex flex-col gap-6 py-8 sm:py-10 lg:flex-row lg:items-end lg:justify-between">

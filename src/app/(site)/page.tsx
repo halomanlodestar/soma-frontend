@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 
 export default function HomeFeedPage() {
-  const { data: posts, isLoading: postsLoading } = useGetPosts();
+  const { data: posts, isLoading: postsLoading } = useGetPosts("home");
   const { data: somas, isLoading: somasLoading } = useGetSomas();
 
   return (

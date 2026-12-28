@@ -1,53 +1,72 @@
 /** @format */
 
 import { useQuery } from "@apollo/client/react";
-import { graphql } from "@/gql";
+import { graphql, useFragment } from "@/gql";
 import { Post } from "../types";
 
-const GET_POSTS = graphql(`
-  query GetGlobalFeed {
-    getGlobalFeed {
-      id
-      title
-      excerpt
-      mediaUrl
-      media {
-        items {
-          originalUrl
-          type
-          metadata {
-            width
-            height
-          }
+const FeedPost = graphql(`
+  fragment FeedPost on FeedItem {
+    id
+    title
+    excerpt
+    mediaUrl
+    media {
+      items {
+        originalUrl
+        type
+        metadata {
+          width
+          height
         }
       }
-      createdAt
-      voteCount
-      userVoteValue
-      commentCount
-      soma {
-        name
-        slug
-      }
-      author {
-        emailVerified
-        profile {
-          username
-          displayName
-          avatarUrl
-        }
+    }
+    createdAt
+    voteCount
+    userVoteValue
+    commentCount
+    soma {
+      name
+      slug
+    }
+    author {
+      emailVerified
+      profile {
+        username
+        displayName
+        avatarUrl
       }
     }
   }
 `);
 
-export const useGetPosts = () => {
-  const { data: queryData, loading, error } = useQuery(GET_POSTS, {
-    errorPolicy: "all",
-  });
+const GET_POSTS = graphql(`
+  query GetGlobalFeed {
+    posts: getGlobalFeed {
+      ...FeedPost
+    }
+  }
+`);
 
-  const posts: Post[] | null = queryData?.getGlobalFeed
-    ? queryData.getGlobalFeed.map((item) => ({
+const GET_HOME_POSTS = graphql(`
+  query GetHomeFeed {
+    posts: getHomeFeed {
+      ...FeedPost
+    }
+  }
+`);
+
+export const useGetPosts = (scope: "global" | "home" = "global") => {
+  const { data: queryData, loading, error } = useQuery(
+    scope === "home" ? GET_HOME_POSTS : GET_POSTS,
+    {
+      errorPolicy: "all",
+      fetchPolicy: scope === "home" ? "cache-and-network" : "cache-first",
+    },
+  );
+  const items = useFragment(FeedPost, queryData?.posts);
+
+  const posts: Post[] | null = items
+    ? items.map((item) => ({
         id: item.id,
         title: item.title,
         excerpt: item.excerpt || "",
@@ -78,5 +97,5 @@ export const useGetPosts = () => {
       }))
     : null;
 
-  return { data: posts, isLoading: loading, error };
+  return { data: posts, isLoading: loading && !items, error };
 };

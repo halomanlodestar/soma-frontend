@@ -336,6 +336,7 @@ type Query {
   getFollowers(userId: String!): [FollowUserDto!]!
   getFollowing(userId: String!): [FollowUserDto!]!
   getGlobalFeed(cursor: String, limit: Int = 20): [FeedItem!]!
+  getHomeFeed: [FeedItem!]!
   getMediaByPost(postId: String!): MediaCollection
   getNotifications: [Notification!]!
   getPostById(id: String!): PostResult!
