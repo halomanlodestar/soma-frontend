@@ -7,14 +7,28 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { useAuth } from "@/modules/auth/hooks/useAuth";
+
+const artwork = [
+  {
+    src: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=800&auto=format&fit=crop",
+    alt: "Abstract painted artwork",
+    position: "top-[16%] left-1/2 -translate-x-[90%] -rotate-[13deg]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop",
+    alt: "Artist at work",
+    position: "top-[13%] right-1/2 translate-x-[90%] rotate-[13deg]",
+  },
+];
 
 export function LoginLayout() {
   const { loginWithGoogle, isLoading, error } = useAuth();
 
   return (
     <main className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-      <section className="relative hidden min-h-screen overflow-hidden bg-primary px-10 py-12 text-primary-foreground lg:flex lg:flex-col xl:px-16">
+      <section className="relative hidden min-h-screen overflow-hidden bg-primary px-10 pt-12 text-primary-foreground lg:flex lg:flex-col xl:px-16">
         <Link
           href="/"
           className="relative z-10 inline-flex w-fit items-center gap-2 text-sm transition-opacity hover:opacity-75"
@@ -35,29 +49,28 @@ export function LoginLayout() {
           </p>
         </div>
 
-        <div className="relative z-10 mt-10 h-92 xl:h-104">
-          <figure className="absolute bottom-0 left-[5%] h-60 w-44 -rotate-6 overflow-hidden rounded-sm border border-primary-foreground/25 bg-background p-1.5 shadow-[0_18px_36px_rgb(0_0_0/0.18)] xl:h-72 xl:w-52">
-            <div className="relative h-full w-full overflow-hidden bg-secondary">
-              <Image
-                src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=800&auto=format&fit=crop"
-                alt="Abstract painted artwork"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-          </figure>
-          <figure className="absolute right-[3%] top-0 h-64 w-48 rotate-5 overflow-hidden rounded-sm border border-primary-foreground/25 bg-background p-1.5 shadow-[0_18px_36px_rgb(0_0_0/0.18)] xl:h-76 xl:w-56">
-            <div className="relative h-full w-full overflow-hidden bg-secondary">
-              <Image
-                src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop"
-                alt="Artist at work"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </figure>
-          <div className="absolute bottom-12 left-[43%] flex size-16 -rotate-12 items-center justify-center rounded-full border border-primary-foreground/25 bg-primary-foreground text-primary shadow-[0_12px_24px_rgb(0_0_0/0.16)] xl:size-20">
+        <div className="relative -mx-10 mt-12 h-[min(52svh,31vw)] min-h-64 shrink-0 [container-type:size] xl:-mx-16">
+          {artwork.map(({ src, alt, position }, index) => (
+            <figure
+              key={src}
+              className={cn(
+                "absolute aspect-3/4 w-[min(46%,80cqh)] overflow-hidden rounded-2xl bg-background p-2 shadow-[0_18px_36px_rgb(0_0_0/0.18)] xl:p-2.5",
+                position,
+              )}
+            >
+              <div className="relative size-full overflow-hidden rounded-lg bg-secondary">
+                <Image
+                  src={src}
+                  alt={alt}
+                  fill
+                  sizes="(min-width: 1024px) 22vw, 0px"
+                  className="object-cover"
+                  priority={index === 0}
+                />
+              </div>
+            </figure>
+          ))}
+          <div className="absolute bottom-[20%] left-1/2 flex size-16 -translate-x-1/2 -rotate-12 items-center justify-center rounded-full border border-primary-foreground/25 bg-primary-foreground text-primary shadow-[0_12px_24px_rgb(0_0_0/0.16)] xl:size-20">
             <ArrowUpRight className="size-6 xl:size-7" />
           </div>
         </div>
